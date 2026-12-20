@@ -1,6 +1,6 @@
 package {
     name = "storage_mvcc"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0668 K 可见性规则 (数据与存储 / 存储引擎)"

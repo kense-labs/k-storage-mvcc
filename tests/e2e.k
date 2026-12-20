@@ -28,5 +28,6 @@ fn main() {
     assert(storage_mvcc::commit(data, 9223372036854775807, "node", "", false) == 0);
     let r, a = storage_mvcc::visible_at(data, "node", 4, snap, value); assert(r == 0 && !snap.found && snap.revision == 4 && value.len == 0);
     let s, b = storage_mvcc::visible_at(data, "node", 9223372036854775807, snap, value); assert(s == 0 && snap.found && snap.revision == 9223372036854775807 && value.len == 0);
+    for rc in 7 { assert(storage_mvcc::mvcc_diagnostic(rc).len > 0); }
     print("E2E OK");
 }
